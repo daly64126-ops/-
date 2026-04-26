@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>نتائج الاستبيان</title>
+
+<style>
+body{
+    font-family: Arial;
+    direction: rtl;
+    background: #e6e6e6;
+    margin: 0;
+}
+
+.header{
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container{
+    width: 600px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.box{
+    background: #f4f4f4;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.big{
+    font-size: 22px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h2>📊 نتائج الاستبيان</h2>
+</div>
+
+<div class="container">
+
+<div class="box" id="total"></div>
+
+<div class="box" id="work"></div>
+
+<div class="box" id="migrate"></div>
+
+<div class="box" id="reason"></div>
+
+</div>
+
+<script>
+
+// قراءة البيانات من الاستبيان
+let data = JSON.parse(localStorage.getItem("survey")) || [];
+
+// عدادات
+let total = data.length;
+
+let workYes = 0, workNo = 0;
+let migYes = 0, migNo = 0;
+
+let jobs = 0, money = 0, security = 0;
+
+// حساب النتائج
+for(let i of data){
+
+    if(i.work == "yes") workYes++;
+    if(i.work == "no") workNo++;
+
+    if(i.migrate == "yes") migYes++;
+    if(i.migrate == "no") migNo++;
+
+    if(i.reason == "jobs") jobs++;
+    if(i.reason == "money") money++;
+    if(i.reason == "security") security++;
+}
+
+// عرض النتائج
+document.getElementById("total").innerHTML =
+"👥 عدد المشاركين: <span class='big'>" + total + "</span>";
+
+document.getElementById("work").innerHTML =
+"💼 يعملون: " + workYes +
+" | لا يعملون: " + workNo;
+
+document.getElementById("migrate").innerHTML =
+"✈️ يفكرون بالهجرة: " + migYes +
+" | لا يفكرون: " + migNo;
+
+document.getElementById("reason").innerHTML =
+"📉 الأسباب الرئيسية:<br>" +
+"- قلة العمل: " + jobs + "<br>" +
+"- ضعف الرواتب: " + money + "<br>" +
+"- الوضع الأمني: " + security;
+
+</script>
+
+</body>
+</html>
